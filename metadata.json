@@ -1,0 +1,6 @@
+{
+  "name": "Cedarview Medical Center",
+  "description": "Role-based hospital management portal for managing patient records, clinical appointments, physicians, and hospital departments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

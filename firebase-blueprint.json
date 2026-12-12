@@ -1,0 +1,513 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Hospital portal user account with server-enforced role and department assignment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "staff", "pending"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "suspended"]
+        },
+        "assignedDepartmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "status",
+        "assignedDepartmentId",
+        "jobTitle",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Clinical hospital department with bed capacity and operational state.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "floor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "headDoctorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bedCapacity": {
+          "type": "integer"
+        },
+        "occupiedBeds": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Operational", "At Capacity", "Maintenance"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "code",
+        "floor",
+        "headDoctorName",
+        "bedCapacity",
+        "occupiedBeds",
+        "status",
+        "description",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Attending physician assigned to a hospital department.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "specialty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "departmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "departmentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "licenseNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["On Duty", "In Surgery", "On Call", "Off Duty"]
+        },
+        "consultationRoom": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "shiftHours": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48
+        },
+        "avatarVariant": {
+          "type": "string",
+          "enum": ["senior", "physician", "initials"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fullName",
+        "specialty",
+        "departmentId",
+        "departmentName",
+        "licenseNumber",
+        "availabilityStatus",
+        "consultationRoom",
+        "shiftHours",
+        "avatarVariant",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Clinical patient summary record with non-PII identifiers and triage details.",
+      "type": "object",
+      "properties": {
+        "mrn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24,
+          "pattern": "^MRN-[A-Z0-9\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Female", "Male", "Non-binary", "Prefer not to say"]
+        },
+        "bloodType": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "Unknown"]
+        },
+        "departmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "primaryDoctorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Outpatient", "Admitted", "Discharged"]
+        },
+        "allergies": {
+          "type": "array"
+        },
+        "chronicConditions": {
+          "type": "array"
+        },
+        "triageNotes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "mrn",
+        "fullName",
+        "dateOfBirth",
+        "gender",
+        "bloodType",
+        "departmentId",
+        "primaryDoctorId",
+        "status",
+        "allergies",
+        "chronicConditions",
+        "triageNotes",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PatientSensitiveDetails": {
+      "title": "PatientSensitiveDetails",
+      "description": "Strictly isolated PII, emergency contact, and insurance policy details accessible only to administrators.",
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32,
+          "pattern": "^[0-9+()\\-\\s]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 200
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "emergencyContactPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32,
+          "pattern": "^[0-9+()\\-\\s]+$"
+        },
+        "insuranceProvider": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "policyNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "nationalIdLast4": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^\\d{4}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "phone",
+        "email",
+        "address",
+        "emergencyContactName",
+        "emergencyContactPhone",
+        "insuranceProvider",
+        "policyNumber",
+        "nationalIdLast4",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled clinical appointment linking patient, doctor, and department.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "patientMrn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24,
+          "pattern": "^MRN-[A-Z0-9\\-]+$"
+        },
+        "doctorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "departmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "departmentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "scheduledDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "scheduledTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "visitType": {
+          "type": "string",
+          "enum": ["Consultation", "Follow-up", "Urgent Care", "Diagnostic", "Procedure"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Scheduled", "Checked In", "In Progress", "Completed", "Cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientId",
+        "patientName",
+        "patientMrn",
+        "doctorId",
+        "doctorName",
+        "departmentId",
+        "departmentName",
+        "scheduledDate",
+        "scheduledTime",
+        "visitType",
+        "reason",
+        "status",
+        "notes",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SeedStatus": {
+      "title": "SeedStatus",
+      "description": "Sentinel record indicating fictional hospital sample data has been initialized.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "seededByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seededByUid", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts, role definitions, and department scopes."
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Hospital clinical departments and bed capacity metrics."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "Attending physicians and shift availability."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Clinical patient summary records."
+    },
+    "/patients/{patientId}/sensitive/details": {
+      "schema": { "$ref": "#/entities/PatientSensitiveDetails" },
+      "description": "Isolated patient PII, emergency contacts, and insurance billing details (Admin-only)."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Scheduled clinical appointments and status workflow."
+    },
+    "/meta/seedStatus": {
+      "schema": { "$ref": "#/entities/SeedStatus" },
+      "description": "One-time fictional sample data seeding sentinel."
+    }
+  }
+}
